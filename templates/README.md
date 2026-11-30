@@ -102,10 +102,15 @@ reports a document without either as complete. It needs no build step and no CI
 run. Measured on 2026-11-30 from Claude Code: the three templates, published this
 way, render as a private artifact on claude.ai.
 
+The page is for reading. Nobody writes or edits a document there: an agent
+changes the Markdown file and publishes again.
+
 `viewer.json` has one entry per file: `id` (letters, digits and hyphens; it is
-the part after `#` in the link), `file` and `label`. To show a filled document,
-write a `viewer.json` for it outside this folder and publish `viewer.html` with
-that file and the document.
+the part after `#` in the link), `file` and `label`. To show the documents of a
+repository, write a `viewer.json` that lists them into a scratch folder and
+publish `viewer.html` with that file and the documents. `viewer.html` carries no
+title of its own, so pass the page's name as `title`, such as
+`vitals documents`; one page per repository keeps its documents together.
 
 The artifact is a copy taken at publish time. A push to the repository does not
 change it, so publish again after every change to a shown Markdown file or to
