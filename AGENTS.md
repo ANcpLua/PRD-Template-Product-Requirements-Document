@@ -98,6 +98,23 @@ The reader, the table of contents, and the `Copy as Markdown` export
 (`src/lib/markdown.ts`) are all derived from it. Editing copy never requires
 touching component code.
 
+## Agent templates
+
+`templates/` holds three Markdown forms an agent fills in for other
+repositories: a feature spec, a PRD and an ADR. `templates/README.md` says which
+one to use, where the filled document lives and when it is complete. They are
+separate from the app: nothing in `src/` reads them, and `src/data/prd.ts` stays
+the source of the browser document only.
+
+- Original text only, as for the rest of the repository (see the license note).
+- No URLs in `templates/`. `scripts/links.mjs` reads `src/data/prd.ts`,
+  `README.md` and `AGENTS.md`, so a link there would be neither registered in
+  `LINKS.md` nor checked.
+- `templates/viewer.html` shows those Markdown files as a claude.ai artifact; it
+  is a page for the Artifact tool, not part of the Vite build. It copies its
+  colours and fonts from `src/styles/prd.css`, so change both together.
+- `npm run format:check` covers the folder. Run `npm run format` after an edit.
+
 ## Conventions / accessibility
 
 - **Alias:** `@/*` → `src/*` (in `vite.config.ts`, `tsconfig.app.json`, root

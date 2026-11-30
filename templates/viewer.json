@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "id": "feature-spec",
+      "file": "feature-spec.md",
+      "label": "Feature spec"
+    },
+    { "id": "prd", "file": "prd.md", "label": "PRD" },
+    { "id": "adr", "file": "adr.md", "label": "ADR" }
+  ]
+}

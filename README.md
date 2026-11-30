@@ -89,6 +89,14 @@ surfaces here rather than in front of a reader.
 It also tracks which product terms (`Value Curve`, `Opportunity Solution Tree`,
 …) the document uses without giving the reader anything to click.
 
+## Templates for agents
+
+[`templates/`](./templates/) holds three Markdown forms that an agent copies into
+another repository, fills in and commits: a feature spec, a PRD and an ADR. They
+are independent of the browser app.
+[`templates/README.md`](./templates/README.md) says which one fits, where the
+filled document lives and when it is complete.
+
 ## Layout
 
 ```
@@ -110,6 +118,7 @@ src/components/                  # Hero, Toolbar, DocSwitcher, DocMeta,
                                  #   TipCallout, SectionBlocks, ThemeToggle
 src/styles/prd.css               # Tailwind v4 entry + tokens + print + a11y
 tests/                           # Playwright end-to-end suite
+templates/                       # feature spec, PRD and ADR forms for agents
 .github/workflows/deploy-pages.yml  # lint + build + test + deploy to Pages
 ```
 

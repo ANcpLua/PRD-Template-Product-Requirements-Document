@@ -1,0 +1,623 @@
+<title>Agent Document Templates</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<style>
+  /* Layout: one reading column in the PRD app's look (src/styles/prd.css).
+     Guidance comments sit as marginalia, open prompts as tinted fields. */
+  :root {
+    --bg: #faf9fb;
+    --surface: #ffffff;
+    --surface-2: #f4f3f8;
+    --ink: #1a1a29;
+    --muted: #5c5c72;
+    --faint: #6b6a7d;
+    --border: #e7e5ef;
+    --border-strong: #d8d6e4;
+    --accent: #5b54e6;
+    --accent-strong: #4a43d4;
+    --accent-soft: rgba(91, 84, 230, 0.1);
+    --accent-2: #0b7f72;
+    --accent-2-soft: rgba(15, 168, 150, 0.12);
+    --tip-ink: #6f5b33;
+    --tip-rule: #d9a441;
+    --font-sans:
+      "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d0d14;
+      --surface: #15151f;
+      --surface-2: #1c1c2a;
+      --ink: #e9e8f1;
+      --muted: #a6a4bc;
+      --faint: #8a88a3;
+      --border: #272636;
+      --border-strong: #343348;
+      --accent: #8b84ff;
+      --accent-strong: #a8a2ff;
+      --accent-soft: rgba(139, 132, 255, 0.14);
+      --accent-2: #3dd6c6;
+      --accent-2-soft: rgba(61, 214, 198, 0.14);
+      --tip-ink: #b8ab86;
+      --tip-rule: rgba(245, 205, 110, 0.55);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0d14;
+    --surface: #15151f;
+    --surface-2: #1c1c2a;
+    --ink: #e9e8f1;
+    --muted: #a6a4bc;
+    --faint: #8a88a3;
+    --border: #272636;
+    --border-strong: #343348;
+    --accent: #8b84ff;
+    --accent-strong: #a8a2ff;
+    --accent-soft: rgba(139, 132, 255, 0.14);
+    --accent-2: #3dd6c6;
+    --accent-2-soft: rgba(61, 214, 198, 0.14);
+    --tip-ink: #b8ab86;
+    --tip-rule: rgba(245, 205, 110, 0.55);
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding-block: 2rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Document switcher and actions */
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .tabs button,
+  .copy {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 7px;
+    padding: 0.4rem 0.8rem;
+  }
+  .tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+  .tabs button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(20, 18, 45, 0.12);
+  }
+  .copy {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .copy:hover {
+    border-color: var(--accent);
+  }
+
+  /* Header */
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-size: clamp(1.9rem, 5.5vw, 2.9rem);
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .meta li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.82rem;
+  }
+  .meta .key {
+    color: var(--faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .meta .val {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .state {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .state--open {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+  .state--done {
+    background: var(--accent-2-soft);
+    color: var(--accent-2);
+  }
+
+  /* Document body */
+  .doc {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .doc h2 {
+    margin: 1.5rem 0 0;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .doc h3 {
+    margin: 0.75rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .doc h3.id span {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .doc p,
+  .doc ul,
+  .doc ol {
+    margin: 0;
+  }
+  .doc ul,
+  .doc ol {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .doc code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.08em 0.3em;
+    border-radius: 4px;
+    background: var(--surface-2);
+    overflow-wrap: anywhere;
+  }
+  .doc pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .doc a {
+    color: var(--accent);
+  }
+
+  /* An open prompt: inline inside a sentence, a field when it stands alone. */
+  .ph {
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  h1 .ph {
+    padding: 0;
+    background: none;
+  }
+  .ph code {
+    background: transparent;
+    padding: 0;
+  }
+  .field {
+    padding: 0.8rem 1rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  /* A guidance comment for the author, in the app's tip style. */
+  .note {
+    padding-left: 0.95rem;
+    border-left: 2px solid var(--tip-rule);
+    color: var(--tip-ink);
+    font-size: 0.92rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th,
+  td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--faint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  td:first-child {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .raw {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .problem {
+    color: var(--muted);
+  }
+</style>
+
+<main class="page">
+  <div class="bar">
+    <nav class="tabs" id="tabs" aria-label="Documents" hidden></nav>
+    <button class="copy" id="copy" type="button">Copy Markdown</button>
+  </div>
+  <header class="head" id="head"></header>
+  <article class="doc" id="doc"></article>
+  <pre class="raw" id="raw" hidden></pre>
+</main>
+
+<script>
+  // Renders the Markdown files listed in viewer.json. The files are published
+  // next to this page, so showing another document means publishing its .md
+  // and a viewer.json that names it; this file stays as it is.
+  const esc = (s) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const plain = (text) =>
+    esc(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) =>
+        /^https:\/\//.test(href)
+          ? `<a href="${href}" rel="noopener">${label}</a>`
+          : label
+      );
+
+  // {{…}} is a prompt the author has not replaced yet.
+  function inline(text) {
+    let out = "";
+    let last = 0;
+    for (const m of text.matchAll(/\{\{([\s\S]+?)\}\}/g)) {
+      out += plain(text.slice(last, m.index));
+      out += `<span class="ph">${plain(m[1].trim())}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + plain(text.slice(last));
+  }
+
+  const START = /^(#{1,4}\s|```|<!--|\||(-|\*|\d+\.)\s)/;
+
+  function parse(md) {
+    const lines = md.replace(/\r\n/g, "\n").split("\n");
+    const meta = [];
+    const blocks = [];
+    let title = "";
+    let i = 0;
+
+    if (lines[0].trim() === "---") {
+      i = 1;
+      while (i < lines.length && lines[i].trim() !== "---") {
+        const m = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(lines[i]);
+        if (m) meta.push([m[1], m[2].replace(/^"(.*)"$/, "$1")]);
+        i++;
+      }
+      i++;
+    }
+
+    while (i < lines.length) {
+      const t = lines[i].trim();
+      let m;
+      if (!t || /^-{3,}$/.test(t)) {
+        i++;
+      } else if (t.startsWith("<!--")) {
+        let text = t;
+        while (!text.includes("-->") && i + 1 < lines.length) {
+          text += " " + lines[++i].trim();
+        }
+        i++;
+        text = text.replace(/^<!--\s*/, "").replace(/\s*-->\s*$/, "");
+        blocks.push({ type: "note", text });
+      } else if (t.startsWith("```")) {
+        const code = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith("```")) {
+          code.push(lines[i++]);
+        }
+        i++;
+        blocks.push({ type: "code", text: code.join("\n") });
+      } else if ((m = /^(#{1,4})\s+(.*)$/.exec(t))) {
+        if (m[1].length === 1 && !title) title = m[2];
+        else blocks.push({ type: "h", level: m[1].length, text: m[2] });
+        i++;
+      } else if (t.startsWith("|")) {
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith("|")) {
+          rows.push(lines[i++].trim());
+        }
+        const cells = (row) =>
+          row
+            .replace(/^\||\|$/g, "")
+            .split("|")
+            .map((cell) => cell.trim());
+        const body = rows.filter(
+          (row, n) => !(n === 1 && /^\|[\s:|-]+$/.test(row))
+        );
+        blocks.push({
+          type: "table",
+          head: cells(body[0]),
+          rows: body.slice(1).map(cells),
+        });
+      } else if ((m = /^(-|\*|\d+\.)\s+(.*)$/.exec(t))) {
+        const ordered = /\d/.test(m[1]);
+        const items = [];
+        while (i < lines.length) {
+          const s = lines[i].trim();
+          const item = /^(-|\*|\d+\.)\s+(.*)$/.exec(s);
+          if (item && /\d/.test(item[1]) === ordered) {
+            items.push(item[2]);
+          } else if (s && /^\s/.test(lines[i]) && !START.test(s)) {
+            items[items.length - 1] += " " + s;
+          } else {
+            break;
+          }
+          i++;
+        }
+        blocks.push({ type: "list", ordered, items });
+      } else {
+        const text = [];
+        while (i < lines.length && lines[i].trim()) {
+          const s = lines[i].trim();
+          if (text.length && START.test(s)) break;
+          text.push(s);
+          i++;
+        }
+        blocks.push({ type: "p", text: text.join(" ") });
+      }
+    }
+    return { meta, title, blocks };
+  }
+
+  function blockHtml(block) {
+    switch (block.type) {
+      case "h": {
+        const level = Math.min(block.level, 3);
+        return /^[A-Z]{1,2}\d+$/.test(block.text)
+          ? `<h3 class="id"><span>${esc(block.text)}</span></h3>`
+          : `<h${level}>${inline(block.text)}</h${level}>`;
+      }
+      case "note":
+        return `<p class="note">${plain(block.text)}</p>`;
+      case "code":
+        return `<pre>${esc(block.text)}</pre>`;
+      case "list": {
+        const tag = block.ordered ? "ol" : "ul";
+        const items = block.items.map((item) => `<li>${inline(item)}</li>`);
+        return `<${tag}>${items.join("")}</${tag}>`;
+      }
+      case "table": {
+        const head = block.head.map((c) => `<th>${inline(c)}</th>`).join("");
+        const rows = block.rows
+          .map(
+            (r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`
+          )
+          .join("");
+        return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+      default: {
+        const whole = /^\{\{((?:(?!\}\})[\s\S])+)\}\}$/.exec(block.text);
+        return whole
+          ? `<p class="field">${plain(whole[1].trim())}</p>`
+          : `<p>${inline(block.text)}</p>`;
+      }
+    }
+  }
+
+  const $ = (id) => document.getElementById(id);
+  let entries = [];
+  let current = null;
+  let source = "";
+
+  function show(entry, md) {
+    const doc = parse(md);
+    const prompts = (md.match(/\{\{/g) || []).length;
+    const notes = (md.match(/<!--/g) || []).length;
+    const open = prompts + notes;
+    const state = open
+      ? `<p class="state state--open">${prompts} open ${prompts === 1 ? "prompt" : "prompts"}, ${notes} guidance ${notes === 1 ? "note" : "notes"}</p>`
+      : `<p class="state state--done">Complete: no open prompt, no guidance note left</p>`;
+    const meta = doc.meta
+      .map(
+        ([key, value]) =>
+          `<li><span class="key">${esc(key)}</span><span class="val">${inline(value)}</span></li>`
+      )
+      .join("");
+    $("head").innerHTML =
+      `<p class="eyebrow">${esc(entry.file)}</p>` +
+      `<h1>${inline(doc.title || entry.label)}</h1>` +
+      (meta ? `<ul class="meta">${meta}</ul>` : "") +
+      state;
+    $("doc").innerHTML = doc.blocks.map(blockHtml).join("");
+    source = md;
+    $("raw").hidden = true;
+    $("copy").textContent = "Copy Markdown";
+  }
+
+  async function open(entry) {
+    current = entry;
+    for (const button of $("tabs").children) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.id === entry.id)
+      );
+    }
+    try {
+      const response = await fetch(entry.file);
+      if (!response.ok) throw new Error(String(response.status));
+      const md = await response.text();
+      if (current === entry) show(entry, md);
+    } catch (error) {
+      $("head").innerHTML = `<h1>${esc(entry.label)}</h1>`;
+      $("doc").innerHTML =
+        `<p class="problem">${esc(entry.file)} could not be loaded (${esc(String(error.message))}). Publish it next to this page and reload.</p>`;
+      source = "";
+    }
+  }
+
+  function route() {
+    const id = location.hash.slice(1);
+    open(entries.find((entry) => entry.id === id) || entries[0]);
+  }
+
+  $("copy").addEventListener("click", async () => {
+    if (!source) return;
+    try {
+      await navigator.clipboard.writeText(source);
+      $("copy").textContent = "Copied";
+    } catch {
+      // Some app views refuse clipboard writes: show the text selected instead.
+      $("raw").textContent = source;
+      $("raw").hidden = false;
+      const range = document.createRange();
+      range.selectNodeContents($("raw"));
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      $("copy").textContent = "Selected below: copy it from there";
+    }
+  });
+
+  async function start() {
+    try {
+      const response = await fetch("viewer.json");
+      if (!response.ok) throw new Error(String(response.status));
+      entries = (await response.json()).documents;
+    } catch (error) {
+      $("doc").innerHTML =
+        `<p class="problem">viewer.json could not be loaded (${esc(String(error.message))}). It lists the Markdown files this page shows.</p>`;
+      return;
+    }
+    if (entries.length > 1) {
+      $("tabs").hidden = false;
+      $("tabs").innerHTML = entries
+        .map(
+          (entry) =>
+            `<button type="button" data-id="${esc(entry.id)}" aria-pressed="false">${esc(entry.label)}</button>`
+        )
+        .join("");
+      $("tabs").addEventListener("click", (event) => {
+        const id = event.target.dataset && event.target.dataset.id;
+        if (id) location.hash = id;
+      });
+    }
+    addEventListener("hashchange", route);
+    route();
+  }
+
+  start();
+</script>
