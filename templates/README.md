@@ -105,8 +105,13 @@ way, render as a private artifact on claude.ai.
 `viewer.json` has one entry per file: `id` (letters, digits and hyphens; it is
 the part after `#` in the link), `file` and `label`. To show a filled document,
 write a `viewer.json` for it outside this folder and publish `viewer.html` with
-that file and the document. After a change to the Markdown, publish again; the
-artifact is a copy.
+that file and the document.
+
+The artifact is a copy taken at publish time. A push to the repository does not
+change it, so publish again after every change to a shown Markdown file or to
+`viewer.html`. From a new session, first find the existing page with the
+Artifact tool's list (the templates page is titled "Agent Document Templates")
+and pass its link as `url`; a publish without it creates a second page.
 
 ## Changing a template
 
