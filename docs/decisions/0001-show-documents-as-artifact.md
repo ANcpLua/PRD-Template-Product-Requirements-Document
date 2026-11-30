@@ -11,12 +11,12 @@ decider: "The repository's owner, called the person below"
 
 Agents write feature specs, PRDs and ADRs as Markdown files from the forms in `templates/`, and the person wants to read them in a browser. Two ways to get such a page exist in this repository. All file references below were read at commit `c63015c` on 2026-11-30.
 
-What the person said, relayed by @cloud-fable in a document request on 2026-11-30 and quoted in the original German:
+What the person said on 2026-11-30, relayed by the chat `cloud-fable` in a document request and given here in English:
 
-- "ich würd erstmal nur wollen das so ein template mit dem artefact tool aus claude.ai generiert wird das wäre x10 besser als über github workflow tbh". In English: for now, a template of this kind should be produced with the claude.ai artifact tool, which the person rates far above the route through a GitHub workflow. I read "the artifact tool from claude.ai" as the Artifact tool of a Claude Code session, which publishes a page on claude.ai, because the same request asks a local session to do the publishing.
-- "das artefact dient nicht für human zum erstellen oder editieren sondern observen". In English: the artifact is there for the person to observe, not to create or edit documents.
+- For now, a template of this kind should be produced with the claude.ai artifact tool, which the person rates far above the route through a GitHub workflow. I read "the artifact tool" as the Artifact tool of a Claude Code session, which publishes a page on claude.ai, because the same request asks a local session to do the publishing.
+- The artifact is there for the person to observe, not to create or edit documents.
 - claude.ai normally has no access to the person's computer. Through the relay connector the person and claude.ai can work with the local agents as long as the Mac is awake, without depending on GitHub workflows or other tools. Relayed and not checked from this repository; the connector's own instructions would settle it.
-- "ich weiß das githubs workflow die ci arbeit übernimmt aber dadurch haben wir gleichzeitig das speichern von dem artefact falls doch ein connection problem auftritt oder denkst du sollen wir wirklich nur auf claude.ai speichern?" In English: the workflow does the CI work, and the person assumes it also stores the artifact in case the connection fails; they ask whether the documents should really be stored on claude.ai only. This is Q1.
+- The workflow does the CI work, and the person assumes it also stores the artifact in case the connection fails; they ask whether the documents should really be stored on claude.ai only. This is Q1.
 
 What the repository shows today:
 
@@ -32,7 +32,7 @@ What the repository shows today:
 
 A document that an agent writes is shown to the person as a private claude.ai artifact, which the agent publishes from `templates/viewer.html` together with the Markdown file; no GitHub workflow builds a page for it, and nobody creates or edits a document on that page.
 
-It wins because the person asked for it (2026-11-30, relayed by @cloud-fable) and because the page needs no build: it exists as soon as the agent publishes, it stays private, and a failing lint rule or browser test of the app cannot hold it back. The workflow route has none of the three properties today.
+It wins because the person asked for it (2026-11-30, relayed by the chat `cloud-fable`) and because the page needs no build: it exists as soon as the agent publishes, it stays private, and a failing lint rule or browser test of the app cannot hold it back. The workflow route has none of the three properties today.
 
 Where the documents are stored is not decided, and this record does not choose it. Q1 asks for it.
 
@@ -48,7 +48,7 @@ Chosen. `templates/viewer.html` is published unchanged with a `viewer.json` and 
 
 ### Storage: the Markdown file in Git is the source, the artifact is a copy
 
-What `templates/README.md:97` and `:115` describe today, and what a Claude Code agent recommended on 2026-11-30 (relayed by @cloud-fable; the person has not answered). The file is stored on GitHub by the push, with its history, and no workflow is involved in that (see Context). This covers the case the person names: when claude.ai or the connection to it fails, the document is still in the local checkout and on GitHub. The references the templates rely on, such as `docs/specs/search.md, A2`, and the completion check `grep -nE` on a file (`templates/README.md:45-50`, `:71-75`) need the file to exist in a repository. Open, see Q1.
+What `templates/README.md:97` and `:115` describe today, and what a Claude Code agent recommended on 2026-11-30 (relayed by the chat `cloud-fable`; the person has not answered). The file is stored on GitHub by the push, with its history, and no workflow is involved in that (see Context). This covers the case the person names: when claude.ai or the connection to it fails, the document is still in the local checkout and on GitHub. The references the templates rely on, such as `docs/specs/search.md, A2`, and the completion check `grep -nE` on a file (`templates/README.md:45-50`, `:71-75`) need the file to exist in a repository. Open, see Q1.
 
 ### Storage: on claude.ai only
 

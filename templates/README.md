@@ -68,6 +68,9 @@ documents. When it has none:
   date. When one is missing, ask one concrete question under the open questions;
   do not fill the gap with a guess. The "Out of scope" list of a feature spec is
   yours to draft: list what follows from the request, and ask about the rest.
+  Give what they said in the document's language and in your own words. A
+  public repository shows the document to everyone, so chat text does not go in
+  word for word, and nothing personal goes in at all.
 - **Stable IDs.** Goals are `G1`, `G2`; requirements `R1`, `R2`; acceptance
   criteria `A1`, `A2`; open questions `Q1`, `Q2`. An ID stays with its item when
   the text changes, and the ID of a removed item is not given out again.
@@ -106,17 +109,32 @@ The page is for reading. Nobody writes or edits a document there: an agent
 changes the Markdown file and publishes again.
 
 `viewer.json` has one entry per file: `id` (letters, digits and hyphens; it is
-the part after `#` in the link), `file` and `label`. To show the documents of a
-repository, write a `viewer.json` that lists them into a scratch folder and
-publish `viewer.html` with that file and the documents. `viewer.html` carries no
-title of its own, so pass the page's name as `title`, such as
-`vitals documents`; one page per repository keeps its documents together.
+the part after `#` in the link), `file` and `label`. `file` is the path the
+document is published at next to the page; use its path in the repository, such
+as `docs/decisions/0001-one-key-per-document.md`, so the page shows where it
+lives.
+
+One page per repository holds that repository's documents. Its title is the
+repository's folder name followed by `documents`, such as `vitals documents`,
+and that title is how the next agent finds it. To publish it:
+
+1. Look for the page in the Artifact tool's list. When it exists, you will pass
+   its link as `url`.
+2. Copy `viewer.html` into a scratch folder and write the `viewer.json` for the
+   repository's documents next to the copy.
+3. Publish the copy with the page's title as `title`, the `viewer.json` and the
+   Markdown files. `viewer.html` carries no title of its own.
+
+Publish the copy, never `templates/viewer.html` itself. Within one session the
+Artifact tool sends a file it has published before to the same page, whatever
+the page shows by then: on 2026-11-30 a publish of `templates/viewer.html` that
+was meant to start a new page replaced the templates page instead. Only the
+templates page, titled "Agent Document Templates", is published from the file
+in this folder.
 
 The artifact is a copy taken at publish time. A push to the repository does not
 change it, so publish again after every change to a shown Markdown file or to
-`viewer.html`. From a new session, first find the existing page with the
-Artifact tool's list (the templates page is titled "Agent Document Templates")
-and pass its link as `url`; a publish without it creates a second page.
+`viewer.html`.
 
 ## Changing a template
 

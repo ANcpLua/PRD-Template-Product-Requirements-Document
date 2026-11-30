@@ -41,3 +41,9 @@ supersedes: "{{path of the ADR this one replaces; delete the line when there is 
 ## Revisit when
 
 {{A concrete trigger: a version, an upstream issue closing, a date, a measured limit. "Never" is allowed, with the reason.}}
+
+## Open questions
+
+<!-- Delete this section when there is no open question. -->
+
+- **Q1** {{A question whose answer changes the decision, the person who can answer it, and the options you see.}}
