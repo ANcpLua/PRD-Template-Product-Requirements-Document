@@ -108,7 +108,7 @@ the source of the browser document only.
 
 - Original text only, as for the rest of the repository (see the license note).
 - No URLs in `templates/`. `scripts/links.mjs` reads `src/data/prd.ts`,
-  `README.md` and `AGENTS.md`, so a link there would be neither registered in
+  `README.md` and `CLAUDE.md`, so a link there would be neither registered in
   `LINKS.md` nor checked.
 - `templates/viewer.html` shows those Markdown files as a claude.ai artifact; it
   is a page for the Artifact tool, not part of the Vite build. It copies its

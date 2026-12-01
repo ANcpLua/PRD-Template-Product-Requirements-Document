@@ -141,5 +141,5 @@ change it, so publish again after every change to a shown Markdown file or to
 The text here is original and MIT-licensed, like the rest of the repository.
 Templates from other projects are a reference for structure only; their wording
 does not go in. Keep URLs out of this folder: `LINKS.md` is generated from
-`src/data/prd.ts`, `README.md` and `AGENTS.md`, so a link added here would not be
+`src/data/prd.ts`, `README.md` and `CLAUDE.md`, so a link added here would not be
 registered or checked.

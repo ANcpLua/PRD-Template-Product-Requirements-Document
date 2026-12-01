@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = join(ROOT, "LINKS.md");
-const DOCS = ["README.md", "AGENTS.md"];
+const DOCS = ["README.md", "CLAUDE.md"];
 
 /** Not references: namespaces, tool schemas, dev servers, boilerplate. */
 const NOT_A_REFERENCE = [
