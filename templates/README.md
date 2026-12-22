@@ -97,44 +97,72 @@ ADR, which records the reversal and its reason.
 
 ## Showing a document in the browser
 
-The Markdown file stays the source. For a reading view, publish
-[`viewer.html`](./viewer.html) with Claude Code's Artifact tool, and publish the
+The Markdown file stays the source. For a reading view, publish the content of
+[`viewer.html`](./viewer.html) as a private artifact on claude.ai, with the
 Markdown files and a `viewer.json` that lists them next to it. The page loads
 them, shows each `{{…}}` prompt and each guidance comment that is still open, and
 reports a document without either as complete. It needs no build step and no CI
-run. Measured on 2026-11-30 from Claude Code: the three templates, published this
-way, render as a private artifact on claude.ai.
+run.
 
 The page is for reading. Nobody writes or edits a document there: an agent
 changes the Markdown file and publishes again.
 
 `viewer.json` has one entry per file: `id` (letters, digits and hyphens; it is
-the part after `#` in the link), `file` and `label`. `file` is the path the
-document is published at next to the page; use its path in the repository, such
-as `docs/decisions/0001-one-key-per-document.md`, so the page shows where it
-lives.
+the part after `#` in the link), `file` and `label` (the name on the document's
+tab; a page with one document shows no tabs). `file` is the path the document is
+published at next to the page; use its path in the repository, so the page shows
+where it lives.
+
+```json
+{
+  "documents": [
+    {
+      "id": "one-key-per-document",
+      "file": "docs/decisions/0001-one-key-per-document.md",
+      "label": "One key per document"
+    }
+  ]
+}
+```
 
 One page per repository holds that repository's documents. Its title is the
 repository's folder name followed by `documents`, such as `vitals documents`,
-and that title is how the next agent finds it. To publish it:
+and that title is how the next agent finds it.
 
-1. Look for the page in the Artifact tool's list. When it exists, you will pass
-   its link as `url`.
-2. Copy `viewer.html` into a scratch folder and write the `viewer.json` for the
-   repository's documents next to the copy.
-3. Publish the copy with the page's title as `title`, the `viewer.json` and the
-   Markdown files. `viewer.html` carries no title of its own.
+In Claude Code the tools are `mcp__claude-artifacts__*` (seen 2026-12-22;
+sessions up to 2026-12-01 had one `Artifact` tool instead). Read their `guide`,
+topic `pages`, before the first publish: it holds the server's current rules.
+Then:
 
-Publish the copy, never `templates/viewer.html` itself. Within one session the
-Artifact tool sends a file it has published before to the same page, whatever
-the page shows by then: on 2026-11-30 a publish of `templates/viewer.html` that
-was meant to start a new page replaced the templates page instead. Only the
-templates page, titled "Agent Document Templates", is published from the file
-in this folder.
+1. Look for the page with `list_artifacts`, the title as `query`. When it
+   exists, `get_artifact` gives its `version` and who can read it (`read`),
+   `list_files` its paths, and `read_file` its `viewer.json`, so that the other
+   documents keep their entries.
+2. Make a scratch folder with everything the page needs:
+   - `index.html`. The server takes a complete HTML document with a `<title>`,
+     and `viewer.html` is only the inside of one. Write `<!DOCTYPE html>`, an
+     `<html>` with the documents' language in `lang`, a `<head>` with charset,
+     viewport, the page's title in `<title>` and the `claude:search` description
+     the guide asks for, and the whole of `viewer.html` in `<body>`.
+   - `viewer.json`.
+   - The Markdown files, each under its path in the repository.
+3. Publish them with `publish_files`: for each file `as` is its path on the page
+   and `path` its absolute path on disk.
+   - A new page gets `title` and `icon`, and no `slug`.
+   - An existing page gets its `slug`, and its `version` as `base_version`. Files
+     you leave out stay as they are; name the old path of a renamed or deleted
+     document in `remove`. When `read` is not `owner`, pass it as `shared_live`,
+     and for `public` the current title as `artifact_title`.
+
+A page with eight documents was published this way on 2026-12-11.
 
 The artifact is a copy taken at publish time. A push to the repository does not
 change it, so publish again after every change to a shown Markdown file or to
-`viewer.html`.
+`viewer.html`. To see whether a page is behind, compare the `sha256` that
+`list_files` gives for a document with `shasum -a 256 <file>`.
+
+The page "Agent Document Templates" shows the templates in this folder the same
+way. It is public (seen 2026-12-22).
 
 ## Changing a template
 

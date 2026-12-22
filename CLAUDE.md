@@ -111,7 +111,7 @@ the source of the browser document only.
   `README.md` and `CLAUDE.md`, so a link there would be neither registered in
   `LINKS.md` nor checked.
 - `templates/viewer.html` shows those Markdown files as a claude.ai artifact; it
-  is a page for the Artifact tool, not part of the Vite build. It copies its
+  is the inside of that page, not part of the Vite build. It copies its
   colours and fonts from `src/styles/prd.css`, so change both together. The
   artifact is a copy: after changing a template or the viewer, publish it again
   as `templates/README.md` describes.
