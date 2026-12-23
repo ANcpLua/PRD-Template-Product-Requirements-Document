@@ -390,7 +390,9 @@
     return out + plain(text.slice(last));
   }
 
-  const START = /^(#{1,4}\s|```|<!--|\||(-|\*|\d+\.)\s)/;
+  // As in CommonMark, only a list that starts at 1 interrupts a paragraph:
+  // a wrapped line may begin with a date such as "22. Dezember".
+  const START = /^(#{1,4}\s|```|<!--|\||(-|\*|1\.)\s)/;
 
   function parse(md) {
     const lines = md.replace(/\r\n/g, "\n").split("\n");
